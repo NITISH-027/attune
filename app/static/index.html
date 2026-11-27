@@ -1,941 +1,461 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎃</text></svg>">
-  <title>ATTUNE 🎃 Hack-to-Ween 2026</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Marked.js for Markdown -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            attune: {
-              50: '#fff7ed',
-              100: '#ffedd5',
-              400: '#fb923c',
-              500: '#f97316',
-              600: '#ea580c',
-              900: '#7c2d12',
-              950: '#431407',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
-    ::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.9); }
-    .prose pre {
-      background-color: #0b1120 !important;
-      border: 1px solid #1e293b !important;
-      padding: 0.75rem 1rem !important;
-      border-radius: 0.75rem !important;
-      font-size: 0.85rem !important;
-      overflow-x: auto;
-    }
-    .prose code {
-      font-family: 'JetBrains Mono', monospace !important;
-      color: #fbbf24 !important;
-      background: #1e293b !important;
-      padding: 0.15rem 0.35rem !important;
-      border-radius: 0.25rem !important;
-      font-size: 0.85em !important;
-    }
-    .prose pre code {
-      background: transparent !important;
-      padding: 0 !important;
-      color: #e2e8f0 !important;
-    }
-    .tab-active {
-      border-bottom: 2px solid #06b6d4;
-      color: #fbbf24;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attune - memory that knows when to speak</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><circle cx=%2216%22 cy=%2220%22 r=%2211%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.5%22/><circle cx=%2226%22 cy=%2220%22 r=%2211%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.5%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+:root{--bg:#000;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--tx:#f4f4f5;--mut:#9a9aa2;--dim:#62626a;--amber:#f5a524;--amberbg:rgba(245,165,36,.12);--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:Geist,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse 60% 40% at 50% -5%,rgba(255,255,255,.13),transparent 70%),#000;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cpath d='M0 600C250 520 420 700 700 650S1200 420 1440 300V900H0Z' fill='rgba(255,255,255,0.025)' stroke='rgba(255,255,255,0.08)'/%3E%3Cpath d='M0 760C300 700 600 820 900 760S1300 640 1440 600V900H0Z' fill='rgba(255,255,255,0.02)' stroke='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") center/cover no-repeat,
+ radial-gradient(ellipse 80% 30% at 20% 110%,rgba(255,255,255,.06),transparent 70%),
+ radial-gradient(ellipse 70% 25% at 90% 100%,rgba(255,255,255,.05),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em;font-size:14px}
+.logo i{position:relative;width:30px;height:18px;display:inline-block}
+.logo i:before,.logo i:after{content:"";position:absolute;top:0;width:18px;height:18px;border-radius:50%;border:1.5px solid #fff}
+.logo i:before{left:0}.logo i:after{left:11px;background:rgba(255,255,255,.15)}
+.pill{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);color:var(--mut);padding:5px 11px;border-radius:99px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 22px;font-size:14px;font-weight:500}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:#e4e4e7}
+.btn.g{border:1px solid var(--line2);color:var(--tx)}.btn.g:hover{background:var(--card)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;border-radius:99px;padding:5px 12px;border:1px solid var(--line);color:var(--mut)}
+.chip.a{color:var(--amber);border-color:rgba(245,165,36,.45);background:var(--amberbg)}
+.chip.s{color:var(--mut)}
+.chip.click{cursor:pointer}.chip.click:hover{border-color:var(--line2)}
+.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.hide{display:none!important}
+/* landing */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;position:relative;z-index:2}
+.nav nav{display:flex;gap:30px;font-size:14px;color:var(--mut)}.nav nav a:hover{color:#fff}
+.hero{text-align:center;padding:70px 24px 40px;max-width:900px;margin:0 auto;position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,6.2vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.035em;margin:22px 0 18px}
+.hero p.sub{color:var(--mut);font-size:18px;margin-bottom:30px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.demo{max-width:680px;margin:54px auto 0;padding:22px;text-align:left;box-shadow:0 0 90px rgba(255,255,255,.07)}
+.demo .row{margin:10px 0}.demo .u{margin-left:auto;width:fit-content;max-width:85%;padding:10px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.demo .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.demo .ans{font-size:14px;color:#d4d4d8;line-height:1.6}
+.demo small{display:block;color:var(--dim);font-size:11px;margin-top:14px;letter-spacing:.08em;text-transform:uppercase}
+.eng{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}.drow{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,.03);font-size:14px}.drow b{font-weight:500;font-size:15px;white-space:nowrap}.drow em{font-style:normal;color:var(--mut);margin-left:auto;font-size:13px;text-align:right}.drow.ap{border-color:rgba(245,165,36,.4);background:rgba(245,165,36,.05)}.av{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--mut)}
+.how{max-width:960px;margin:90px auto 80px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:2}
+.how .glass{padding:24px}.how h3{font-size:16px;margin:12px 0 8px;font-weight:600}.how p{color:var(--mut);font-size:14px;line-height:1.6}
+/* app */
+.app{display:grid;grid-template-columns:245px 1fr;height:100vh;position:relative;z-index:2}
+.side{border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px;background:rgba(0,0,0,.4)}
+.side .nb{display:flex;flex-direction:column;gap:6px}
+.side .nb button,.side .nb a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--mut);text-align:left}
+.side .nb .on,.side .nb button:hover,.side .nb a:hover{background:var(--card);color:#fff}
+.side .cnt{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mut)}
+.side h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes button{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--mut)}
+.modes button.on{background:rgba(255,255,255,.14);color:#fff;border-color:var(--line2)}
+.side .foot{margin-top:auto;font-size:11px;color:var(--dim)}
+.main{display:flex;flex-direction:column;min-width:0;height:100vh;position:relative}
+.topm{display:none}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;padding:28px 24px}
+.wrap{max-width:780px;margin:0 auto}
+.empty{text-align:center;margin-top:12vh}
+.empty h2{font-size:34px;font-weight:600;letter-spacing:-.03em;margin:16px 0 28px}
+.sugg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sugg button{border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:13px;color:var(--mut);background:var(--card)}
+.sugg button:hover{color:#fff;border-color:var(--line2)}
+.msg{margin:0 0 22px}
+.msg.u .b{margin-left:auto;width:fit-content;max-width:80%;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:14.5px;white-space:pre-wrap}
+.msg.a .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.msg.a .b{padding:18px 20px;font-size:14.5px;line-height:1.7;color:#e4e4e7}
+.msg.a .b p{margin:0 0 .8em}.msg.a .b p:last-child{margin:0}.msg.a .b ul,.msg.a .b ol{padding-left:22px;margin:0 0 .8em}
+.msg.a .b code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}
+.msg.a .b pre{overflow:auto;background:rgba(255,255,255,.05);padding:12px;border-radius:10px;margin-bottom:.8em}
+.meta{display:flex;gap:14px;align-items:center;margin-top:8px;font-size:12px;color:var(--dim)}
+.meta button{color:var(--mut);text-decoration:underline;text-underline-offset:3px}.meta button:hover{color:#fff}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut);margin-right:5px;animation:b 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.2}}
+.inbar{padding:14px 24px 22px}
+.inbar form{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.05)}
+.inbar input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:15px;min-width:0}
+.inbar input::placeholder{color:var(--dim)}
+.send{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex:none}.send:disabled{opacity:.4}
+/* why panel */
+.why{position:absolute;top:110px;right:24px;width:310px;max-height:70%;background:rgba(14,14,14,.94);border:1px solid var(--line2);border-radius:16px;padding:22px;overflow-y:auto;transform:translateX(30px);opacity:0;pointer-events:none;transition:all .25s;z-index:5;backdrop-filter:blur(18px)}
+.why.open{transform:none;opacity:1;pointer-events:auto}
+.scroll{transition:padding .25s}.scroll.shift{padding-right:350px}.chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.why .x{position:absolute;top:16px;right:16px;color:var(--mut);font-size:20px}
+.why h3{font-size:18px;font-weight:600;margin:12px 0 16px}
+.why .it{padding:14px;border-radius:12px;border:1px solid var(--line);margin-bottom:12px;font-size:13.5px;line-height:1.55}
+.why .it.a{border-color:rgba(245,165,36,.45)}
+.why .lb{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.why q{display:block;color:var(--mut);font-style:italic;margin-top:6px}
+/* inspector */
+.pg{padding:34px 28px;overflow-y:auto;flex:1}
+.pg .wrap{max-width:980px}
+.pg h2{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:12px 0 6px}
+.pg .lead{color:var(--mut);font-size:14px;margin-bottom:26px}
+.grid2{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.tl{display:flex;flex-direction:column;gap:12px}
+.step{padding:16px 18px;display:flex;gap:14px}
+.step .n{width:14px;height:14px;border-radius:50%;background:#e4e4e7;font-size:0;flex:none;margin-top:4px}
+.step.dec{border-color:rgba(245,165,36,.5)}.step.dec .n{background:var(--amber)}
+.step h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:5px}
+.step p{font-size:14px;line-height:1.5}
+.gauge{padding:26px}
+.gauge .big{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:10px 0 18px}
+.gauge .big.a{color:var(--amber)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);display:flex;overflow:hidden;gap:3px}
+.bar i{flex:1;background:rgba(255,255,255,.1)}.bar i.on{background:var(--amber)}.bar i.off{background:rgba(255,255,255,.35)}
+.gauge .cap{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat{padding:18px}.stat b{display:block;font-size:22px;font-weight:600;margin-top:6px}.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.blank{padding:40px;text-align:center;color:var(--mut);font-size:14px}
+/* memory */
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mc{padding:18px;display:flex;flex-direction:column;gap:12px}
+.mc p.t{font-size:14.5px;line-height:1.55}
+.mc .acts{display:flex;justify-content:center;gap:22px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mut);margin-top:auto}.mc .acts button:hover{color:#fff}
+.mc .q{font-size:12.5px;color:var(--mut);border-left:2px solid var(--line2);padding-left:10px;line-height:1.5}
+.mc .lu{font-size:12px;color:var(--dim)}
+.privacy{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
+@media(max-width:860px){
+ .nav{padding:18px 20px}.nav nav{display:none}
+ .how{grid-template-columns:1fr}.drow{flex-wrap:wrap}.drow em{margin-left:0;text-align:left}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+ .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .side{display:none}
+ .topm{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);position:relative;z-index:6;background:rgba(0,0,0,.6)}
+ .topm .r{display:flex;gap:10px;align-items:center}
+ .topm a{font-size:12px;color:var(--mut);padding:5px 10px;border:1px solid var(--line);border-radius:99px}
+ .main{height:auto;min-height:0}
+ .app{height:100dvh}.main{height:calc(100dvh - 55px)}
+ .scroll{padding:18px 14px}.inbar{padding:10px 14px 16px}
+ #chead{display:none!important}.scroll.shift{padding-right:14px}.why{top:auto;bottom:84px;left:0;right:0;width:auto;max-height:42%;transform:translateY(100%);opacity:1;border-left:0;border-top:1px solid var(--line2);border-radius:20px 20px 0 0;transform:translateY(100%)}
+ .why.open{transform:none;opacity:1;pointer-events:auto}
+ .empty{margin-top:5vh}.empty h2{font-size:26px}
+ .msg.u .b{max-width:92%}
+}
+
+/* fonts + motion */
+h1,h2,.empty h2{font-weight:500}
+em.ser,.ser{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.04em;line-height:1}
+.hero h1 .ser,.empty h2 .ser{font-size:1.12em}
+.pill,.eng,.lb,.side h4,.step h4,.stat span{font-family:var(--mono)}
+.w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(8px);animation:wi .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*70ms + var(--d,0ms))}
+@keyframes wi{to{opacity:1;transform:none;filter:none}}
+.tw{opacity:0;animation:tw .5s ease forwards;animation-delay:calc(var(--i)*16ms)}
+@keyframes tw{to{opacity:1}}
+.fade{opacity:0;transform:translateY(14px);animation:fu .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes fu{to{opacity:1;transform:none}}
+.hero h1 .ser{background:linear-gradient(100deg,#fff 30%,#888 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wi .8s cubic-bezier(.2,.7,.2,1) forwards,sh 5s linear 1.6s infinite;animation-delay:calc(var(--i)*70ms),1.6s}
+@keyframes sh{to{background-position:-150% 0}}
+.chip.a:before{animation:pl 2s ease infinite}
+@keyframes pl{50%{box-shadow:0 0 0 5px rgba(245,165,36,0)}0%{box-shadow:0 0 0 0 rgba(245,165,36,.6)}}
+.drow{opacity:0;animation:fu .8s cubic-bezier(.2,.7,.2,1) forwards}
+.msg{animation:fu .5s ease both}
+@media(prefers-reduced-motion:reduce){.w,.tw,.fade,.drow,.msg{animation:none!important;opacity:1;transform:none;filter:none}}
+/* cursor */
+.cur-on,.cur-on *{cursor:none!important}
+#cdot,#cring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s}
+#cdot{width:7px;height:7px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);margin:-3.5px 0 0 -3.5px;}
+#cring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .25s;}
+#cring.hov{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.14);border-color:rgba(245,165,36,.8)}
+#cring.dn{width:26px;height:26px;margin:-13px 0 0 -13px}
+#cring.txt{width:2px;height:26px;margin:-13px 0 0 -1px;border-radius:2px;background:#fff}
+.cur-on #cdot,.cur-on #cring{opacity:1}
+@media(hover:none),(pointer:coarse){#cdot,#cring{display:none}}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-orange-500 selection:text-white" style="background-image: radial-gradient(ellipse 60% 40% at 85% -5%, rgba(124,45,18,0.35), transparent), radial-gradient(ellipse 50% 35% at 5% 110%, rgba(76,29,149,0.30), transparent); background-attachment: fixed;">
-  <div class="fixed top-16 right-4 text-3xl opacity-60 pointer-events-none select-none z-0" aria-hidden="true">🕸️</div>
-  <div class="fixed bottom-6 left-4 text-2xl opacity-50 pointer-events-none select-none z-0" aria-hidden="true">👻</div>
+<body>
+<div id="cring"></div><div id="cdot"></div>
 
-  <!-- TOP HEADER -->
-  <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur sticky top-0 z-40 px-6 py-3.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      
-      <!-- Brand & Persona Banner -->
-      <div class="flex items-center space-x-3.5">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-orange-500 via-amber-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
-          <span class="text-2xl" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));">🎃</span><svg class="hidden w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center space-x-2">
-            <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-orange-200 bg-clip-text text-transparent">
-              ATTUNE
-            </h1>
-            <span class="text-[10px] font-mono tracking-widest px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800/80 uppercase font-semibold">🦇 Hack-to-Ween 2026</span>
-            <span class="text-[10px] font-mono tracking-widest px-2.5 py-0.5 rounded-full bg-orange-950 text-orange-300 border border-orange-800/80 uppercase font-semibold">
-              Universal Adaptive AI
-            </span>
-          </div>
-          <p class="text-xs text-slate-400">Personalized for Students, News Readers, Everyday Citizens & Researchers</p>
-        </div>
-      </div>
-
-      <!-- Live Research & Governance Badges -->
-      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 shadow-sm" title="ATTUNE v2 Open Memory Recall on out-of-domain CUPID benchmark">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>v2 CUPID Recall:</span>
-          <span class="font-bold text-emerald-200">83.3% (5.0x vs v1)</span>
-        </div>
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-amber-950/40 border border-amber-800/60 text-amber-300 shadow-sm" title="Unwanted personalization rate on out-of-scope triggers (50% failure rate on contrastive cases)">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>Out-of-Scope NTR:</span>
-          <span class="font-bold text-amber-200">50.0% (Challenge)</span>
-        </div>
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-orange-950/40 border border-orange-800/60 text-orange-300 shadow-sm" title="Verbatim dialogue evidence backing every learned memory">
-          <span>Evidence Grounded:</span>
-          <span class="font-bold text-orange-200">100% Verbatim</span>
-        </div>
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-indigo-950/40 border border-indigo-800/60 text-indigo-300 shadow-sm" title="Multi-session memory update and correction fidelity">
-          <span>Lifecycle Fidelity:</span>
-          <span class="font-bold text-indigo-200">100% Correctable</span>
-        </div>
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-purple-950/40 border border-purple-800/60 text-purple-300 shadow-sm" title="ATTUNE v1 Frozen Baseline classifier threshold">
-          <span>v1 Baseline:</span>
-          <span class="font-bold text-purple-200">&tau;* = 0.900 (Frozen)</span>
-        </div>
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60 text-slate-300 shadow-sm">
-          <span>Architecture:</span>
-          <span class="font-bold text-slate-200">v2 Open Memory</span>
-        </div>
-      </div>
-
-    </div>
+<!-- LANDING -->
+<div id="v-landing">
+  <header class="nav">
+    <a href="#/" class="logo"><i></i>ATTUNE</a>
+    <nav><a href="#how">Product</a><a href="#how">How it works</a><a href="#/memory">About</a></nav>
+    <a href="#/chat" class="pill" style="color:#fff;border-color:var(--line2);padding:11px 22px;font-size:13px;letter-spacing:0;text-transform:none">Live demo</a>
   </header>
-
-  <!-- UNIVERSAL SCENARIO PRESETS TOOLBAR -->
-  <section class="border-b border-slate-800 bg-slate-900/40 px-6 py-3">
-    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3">
-      
-      <div class="flex items-center space-x-2 text-xs font-semibold text-slate-300">
-        <span class="w-2 h-2 rounded-full bg-orange-400"></span>
-        <span class="uppercase tracking-wider">Universal Scenario Demos (1-Click Replay):</span>
-      </div>
-
-      <!-- 4 Universal Presets -->
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        
-        <!-- Preset 1: Student -->
-        <div class="flex items-center rounded-lg border border-emerald-800/60 bg-emerald-950/40 overflow-hidden shadow-sm">
-          <div class="px-2.5 py-1.5 bg-emerald-900/50 font-bold text-emerald-200 flex items-center space-x-1">
-            <span>🎓 Student:</span>
-          </div>
-          <button onclick="runUniversalPreset('1A')" class="px-2.5 py-1.5 hover:bg-emerald-800/40 text-emerald-200 transition border-r border-emerald-800/40" title="Explain photosynthesis using cooking analogies">
-            1A. Photosynthesis <span class="text-[10px] text-emerald-400 font-mono">(Analogy)</span>
-          </button>
-          <button onclick="runUniversalPreset('1B')" class="px-2.5 py-1.5 hover:bg-emerald-800/40 text-emerald-200 transition" title="Followup: What is the formula for glucose? -> Suppressed for pure fact">
-            1B. Glucose Formula <span class="text-[10px] text-amber-300 font-mono">(Suppressed)</span>
-          </button>
-        </div>
-
-        <!-- Preset 2: News Reader -->
-        <div class="flex items-center rounded-lg border border-orange-800/60 bg-orange-950/40 overflow-hidden shadow-sm">
-          <div class="px-2.5 py-1.5 bg-orange-900/50 font-bold text-orange-200 flex items-center space-x-1">
-            <span>📰 News Reader:</span>
-          </div>
-          <button onclick="runUniversalPreset('2A')" class="px-2.5 py-1.5 hover:bg-orange-800/40 text-orange-200 transition border-r border-orange-800/40" title="Summarize EV subsidies in 3 neutral bullet points with both sides">
-            2A. EV Subsidies <span class="text-[10px] text-orange-300 font-mono">(Neutral)</span>
-          </button>
-          <button onclick="runUniversalPreset('2B')" class="px-2.5 py-1.5 hover:bg-orange-800/40 text-orange-200 transition" title="Followup: Suggest a fun movie -> Suppressed for casual chat">
-            2B. Movie Suggestion <span class="text-[10px] text-amber-300 font-mono">(Suppressed)</span>
-          </button>
-        </div>
-
-        <!-- Preset 3: Everyday Life -->
-        <div class="flex items-center rounded-lg border border-amber-800/60 bg-amber-950/40 overflow-hidden shadow-sm">
-          <div class="px-2.5 py-1.5 bg-amber-900/50 font-bold text-amber-200 flex items-center space-x-1">
-            <span>🏠 Everyday Life:</span>
-          </div>
-          <button onclick="runUniversalPreset('3A')" class="px-2.5 py-1.5 hover:bg-amber-800/40 text-amber-200 transition border-r border-amber-800/40" title="Translate medical blood test jargon for grandma">
-            3A. Blood Test Jargon <span class="text-[10px] text-emerald-400 font-mono">(Grandma)</span>
-          </button>
-          <button onclick="runUniversalPreset('3B')" class="px-2.5 py-1.5 hover:bg-amber-800/40 text-amber-200 transition" title="Followup: Emergency doctor contact -> Suppressed for direct numbers">
-            3B. Emergency Contact <span class="text-[10px] text-rose-300 font-mono">(Direct Numbers)</span>
-          </button>
-        </div>
-
-        <!-- Preset 4: Researcher -->
-        <button onclick="runUniversalPreset('4')" class="px-3 py-1.5 rounded-lg bg-indigo-950/50 hover:bg-indigo-900/50 border border-indigo-800/60 text-indigo-200 font-medium transition flex items-center space-x-1.5 shadow-sm">
-          <span>🔬 <strong>Researcher:</strong> Transformer Critique</span>
-          <span class="text-[10px] text-indigo-300 font-mono bg-indigo-950 px-1.5 py-0.5 rounded border border-indigo-800/40">Academic</span>
-        </button>
-
-        <!-- New Chat (Fresh Conversation) Button -->
-        <button onclick="resetSession(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition border border-slate-700 flex items-center space-x-1.5" title="Start a fresh chat (clears conversational context turns while preserving persistent learned preferences in My Voice across chats)">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>New Chat</span>
-        </button>
-
-      </div>
+  <section class="hero">
+    <span style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)">Intelligent personal memory</span>
+    <h1 data-split>Memory that knows when to <span class="ser">speak.</span></h1>
+    <p class="sub fade" style="--d:900ms">Your preferences, applied only when they belong.</p>
+    <div class="cta fade" style="--d:1100ms"><a class="btn w" href="#/chat">Try Attune</a><a class="btn g" href="#how">How it works</a></div>
+    <div class="glass demo">
+      <div class="eng">Attune memory engine</div>
+      <div class="drow" style="animation-delay:1400ms"><span class="av">&#9786;</span>Can you explain this concept?</div>
+      <div class="drow ap" style="animation-delay:1800ms"><span class="chip a">Applied</span><b>Prefers simple explanations</b><em>Used because it improves this answer.</em></div>
+      <div class="drow" style="animation-delay:2200ms"><span class="chip s">Suppressed</span><b>Learning Java</b><em>Not relevant to this question.</em></div>
+      <small>Illustrative example</small>
     </div>
   </section>
+  <section class="how" id="how">
+    <div class="glass"><span class="pill">01</span><h3>It remembers</h3><p>Say how you like answers once. Attune saves it as a plain sentence with the words you used as evidence.</p></div>
+    <div class="glass"><span class="pill">02</span><h3>It decides</h3><p>For every new question it checks each saved preference and applies it only when it fits.</p></div>
+    <div class="glass"><span class="pill">03</span><h3>It shows why</h3><p>Every answer says which memories shaped it and which were held back, so you stay in control.</p></div>
+  </section>
+</div>
 
-  <!-- MAIN DUAL-COLUMN WORKSPACE -->
-  <main class="max-w-7xl mx-auto flex-1 w-full px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-    <!-- LEFT COLUMN: CONVERSATIONAL CHAT (7 COLS) -->
-    <section class="lg:col-span-7 flex flex-col bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden shadow-xl min-h-[660px]">
-      
-      <!-- Chat Header & Active Persona Banner -->
-      <div class="px-5 py-3.5 border-b border-slate-800/80 bg-slate-900/80 flex items-center justify-between">
-        <div class="flex items-center space-x-2.5">
-          <span id="persona-icon" class="text-base">🎓</span>
-          <div>
-            <span id="persona-title" class="text-sm font-bold text-slate-200">Student & Learning Mode</span>
-            <span id="domain-pill" class="ml-2 text-[10px] font-mono px-2 py-0.5 rounded bg-orange-950 text-orange-300 border border-orange-800/60">
-              education_learning
-            </span>
-          </div>
-        </div>
-        <div class="text-xs font-mono text-slate-400">
-          Threshold: <span class="text-indigo-300 font-bold">&tau;* = 0.900</span>
-        </div>
+<!-- APP -->
+<div class="app hide" id="v-app">
+  <aside class="side">
+    <a href="#/" class="logo"><i></i>ATTUNE</a>
+    <div class="nb">
+      <button onclick="newChat()" style="border:1px solid var(--line2);color:#fff">+&nbsp; New chat <span></span></button>
+    </div>
+    <div><h4 style="letter-spacing:.25em">Modes</h4>
+      <div class="modes" id="modes">
+        <button data-d="education_learning">Student</button>
+        <button data-d="news_current_events">News</button>
+        <button data-d="daily_practical_life">Everyday</button>
+        <button data-d="academic_research">Research</button>
       </div>
+    </div>
+    <div class="nb" style="margin-top:auto"><a href="#/memory" id="n-memory" style="border:1px solid var(--line)">My memory <span class="cnt" id="mcount">0</span></a><a href="#/chat" id="n-chat" class="hide"></a><a href="#/inspector" id="n-inspector" class="hide"></a></div>
+    <div class="foot" style="display:none"></div>
+  </aside>
+  <div class="main">
+    <div class="topm">
+      <a href="#/" class="logo"><i></i>ATTUNE</a>
+      <div class="r"><a href="#/memory" style="border-color:var(--line2);color:#fff;padding:7px 14px">&#9776; <b id="mcount2">0</b></a></div>
+    </div>
 
-      <!-- Messages Thread -->
-      <div id="messages-container" class="flex-1 overflow-y-auto p-5 space-y-4 max-h-[530px]">
-        <!-- Welcome Message -->
-        <div class="flex items-start space-x-3">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-orange-500 to-amber-400 flex-shrink-0 flex items-center justify-center text-xs font-bold text-slate-950 shadow-md">
-            &alpha;
-          </div>
-          <div class="flex-1 bg-slate-800/80 border border-slate-700/60 rounded-2xl rounded-tl-sm p-4 text-sm text-slate-200 leading-relaxed shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold text-orange-400 text-xs">ATTUNE Assistant</span>
-              <span class="text-[10px] font-mono text-slate-400">Universal Mode Online</span>
-            </div>
-            <p>Welcome to <strong>ATTUNE</strong> — the adaptive AI companion designed for everyone.</p>
-            <p class="mt-2 text-slate-300 text-xs leading-relaxed">
-              Unlike static AI memory that over-personalizes everything, ATTUNE dynamically checks if your previous preferences actually belong to your current question. Click any demo preset above or ask your own question!
-            </p>
-          </div>
+    <!-- chat -->
+    <section class="view" id="p-chat"><div id="chead" class="hide" style="padding:20px 28px 12px;border-bottom:1px solid var(--line);margin:0 28px"><div id="ctitle" style="font-size:17px;font-weight:500"></div><div id="cmode" style="font-size:13px;color:var(--mut)"></div></div>
+      <div class="scroll" id="scroll"><div class="wrap" id="msgs">
+        <div class="empty" id="empty">
+          <h2 data-split>Ask anything.<br><span style="color:#c8c8ce">Attune decides what to <span class="ser">remember.</span></span></h2><p style="color:var(--mut);margin:-12px 0 28px">Your preferences guide the conversation, only when they belong.</p>
+          <div class="sugg"><button data-p="Explain a concept: ">Explain a concept</button><button data-p="Help me plan: ">Help me plan</button><button data-p="Summarize something: ">Summarize something</button><button data-p="Explore an idea: ">Explore an idea</button></div>
         </div>
-      </div>
-
-      <!-- Quick Prompt Suggestion Chips -->
-      <div class="px-5 py-2.5 bg-slate-900/60 border-t border-slate-800/60 flex items-center gap-2 overflow-x-auto text-[11px] text-slate-400">
-        <span class="text-slate-500 flex-shrink-0">Try Asking:</span>
-        <button onclick="setQuery('Explain photosynthesis using cooking analogies for 5th grade science.')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition whitespace-nowrap border border-slate-700/50">
-          🌿 Photosynthesis Analogy
-        </button>
-        <button onclick="setQuery('What is the exact chemical formula for glucose?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition whitespace-nowrap border border-slate-700/50">
-          🧪 Glucose Formula
-        </button>
-        <button onclick="setQuery('Summarize electric vehicle subsidies in 3 neutral bullet points with both sides.')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition whitespace-nowrap border border-slate-700/50">
-          📰 EV Subsidies
-        </button>
-        <button onclick="setQuery('Translate this medical blood test jargon into simple words my grandmother can understand.')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition whitespace-nowrap border border-slate-700/50">
-          🩺 Blood Test Translation
-        </button>
-      </div>
-
-      <!-- Chat Input Form -->
-      <form id="chat-form" onsubmit="handleSend(event)" class="p-4 bg-slate-900/90 border-t border-slate-800 flex items-end gap-3">
-        <div class="flex-1 relative">
-          <textarea
-            id="chat-input"
-            rows="2"
-            placeholder="Ask a question or request a style (e.g. 'Explain in simple cooking analogies', 'Give neutral news bullets')..."
-            class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition resize-none"
-            onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); handleSend(event); }"
-          ></textarea>
-        </div>
-        <button
-          type="submit"
-          id="send-btn"
-          class="h-11 px-5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-slate-950 font-bold text-sm shadow-md shadow-orange-500/25 transition flex items-center justify-center space-x-1.5 flex-shrink-0"
-        >
-          <span>Ask</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </button>
-      </form>
+      </div></div>
+      <div class="inbar"><form id="f"><span style="font-size:22px;color:var(--mut);padding-right:12px;border-right:1px solid var(--line)">+</span><input id="inp" placeholder="Message Attune..." autocomplete="off"><button class="send" id="sendb" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div>
+      <aside class="why" id="why"><button class="x" onclick="closeWhy()" aria-label="Close">&times;</button><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)">Memory decision</span><div id="why-body"></div></aside>
     </section>
 
-    <!-- RIGHT COLUMN: DUAL TAB PANEL (5 COLS) -->
-    <aside class="lg:col-span-5 flex flex-col space-y-4">
+    <!-- inspector -->
+    <section class="view hide" id="p-inspector"><div class="pg"><div class="wrap" id="insp"></div></div></section>
 
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col min-h-[660px]">
-        
-        <!-- Tab Navigation Switcher -->
-        <div class="flex border-b border-slate-800 bg-slate-900/90 text-xs font-semibold">
-          <button
-            id="tab-btn-inspector"
-            onclick="switchTab('inspector')"
-            class="flex-1 py-3 px-4 text-center transition flex items-center justify-center space-x-2 tab-active"
-          >
-            <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
-            <span>Policy Inspector</span>
-          </button>
-          <button
-            id="tab-btn-voice"
-            onclick="switchTab('voice')"
-            class="flex-1 py-3 px-4 text-center text-slate-400 hover:text-slate-200 transition flex items-center justify-center space-x-2"
-          >
-            <span>My Voice Memory</span>
-            <span id="voice-count-badge" class="px-1.5 py-0.2 rounded-full bg-orange-950 text-orange-300 text-[10px] border border-orange-800 font-mono">1</span>
-          </button>
-        </div>
+    <!-- memory -->
+    <section class="view hide" id="p-memory"><div class="pg"><div class="wrap">
+      <div class="mh"><div><span style="font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)">Personal memory</span><h2 data-split>What Attune remembers <span class="ser">about you</span></h2><p style="color:var(--mut);font-size:14px">Your preferences, organized in one place. You stay in control.</p></div><button class="btn w" onclick="forgetAll()">Forget everything</button></div>
+      <div class="mgrid" id="mgrid"></div>
+      <p class="privacy" style="border-top:1px solid var(--line);padding-top:18px">&#128274;&#xFE0E; Stored only for you. Delete anytime.</p>
+    </div></div></section>
+  </div>
+</div>
 
-        <!-- ============================================================= -->
-        <!-- TAB A: POLICY INSPECTOR -->
-        <!-- ============================================================= -->
-        <div id="tab-content-inspector" class="p-5 space-y-4 flex-1">
-          
-          <!-- 1. Gating Decision Status Badge -->
-          <div>
-            <label class="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-1.5">Gating Decision</label>
-            <div id="status-badge-container" class="p-3.5 rounded-xl border transition-all duration-300 bg-slate-950/60 border-slate-800 flex items-center space-x-3">
-              <div id="status-icon" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center flex-shrink-0 text-slate-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <div id="status-title" class="text-sm font-bold text-slate-300">STANDBY</div>
-                <div id="status-subtitle" class="text-xs text-slate-400 mt-0.5">Send a query to observe real-time preference gating.</div>
-              </div>
-            </div>
-          </div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = t => (window.marked ? marked.parse(String(t)) : '<p>' + esc(t) + '</p>');
+const USER_ID = (() => { let u = localStorage.getItem('attune_user_id'); if (!u) { u = 'usr_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('attune_user_id', u); } return u; })();
+let SESSION = 'chat_' + Math.random().toString(36).slice(2, 9);
+let busy = false, mode = null, last = null, prefs = [];
+const turns = [];
 
-          <!-- Memory Learning Event Callout -->
-          <div id="learned-memory-callout" class="hidden p-3.5 rounded-xl bg-orange-950/60 border border-orange-500/60 text-orange-100 shadow-md transition-all">
-            <div class="flex items-center space-x-2 text-xs font-bold text-orange-300 mb-1">
-              <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
-              <span>🧠 NEW PREFERENCE LEARNED & SAVED TO PERSISTENT MEMORY</span>
-            </div>
-            <p id="learned-memory-text" class="text-xs text-white leading-snug">--</p>
-            <p id="learned-memory-evidence" class="text-[11px] font-mono text-orange-400/90 mt-1 italic">--</p>
-          </div>
+/* routing */
+function route() {
+  const h = (location.hash || '#/').replace('#', '');
+  const page = ['/chat', '/inspector', '/memory'].includes(h) ? h.slice(1) : null;
+  if (h === 'how') return;
+  $('v-landing').classList.toggle('hide', !!page);
+  $('v-app').classList.toggle('hide', !page);
+  if (!page) return;
+  ['chat', 'inspector', 'memory'].forEach(p => { $('p-' + p).classList.toggle('hide', p !== page); $('n-' + p).classList.toggle('on', p === page); });
+  if (page === 'memory') loadMemory();
+  if (page === 'inspector') renderInspector();
+}
+addEventListener('hashchange', route);
 
-          <!-- 2. Calibrated Probability Gauge -->
-          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800/80">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono text-slate-400">Applicability Probability (&pcirc;)</span>
-              <span id="prob-value" class="text-base font-bold font-mono text-orange-300">--</span>
-            </div>
+/* modes */
+$('modes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = b.classList.contains('on');
+  document.querySelectorAll('#modes button').forEach(x => x.classList.remove('on'));
+  mode = on ? null : b.dataset.d; if (!on) b.classList.add('on');
+});
 
-            <!-- Progress Bar with tau* Marker -->
-            <div class="relative w-full h-3.5 bg-slate-800 rounded-full overflow-visible mb-2.5">
-              <div id="prob-bar-fill" class="h-full rounded-full transition-all duration-500 bg-slate-700" style="width: 0%;"></div>
-              
-              <!-- Threshold Cutoff at 90% -->
-              <div class="absolute top-[-4px] bottom-[-4px] w-0.5 bg-indigo-400 z-10 shadow-sm" style="left: 90%;" title="Calibrated Cutoff tau* = 0.900">
-                <div class="absolute -top-4 -translate-x-1/2 text-[9px] font-mono px-1 rounded bg-indigo-950 text-indigo-300 border border-indigo-700">
-                  &tau;*=0.90
-                </div>
-              </div>
-            </div>
+/* chat */
+function addUser(t) {
+  $('empty') && $('empty').remove();
+  if (!$('chead').dataset.set) { $('chead').dataset.set = 1; $('chead').classList.remove('hide'); $('ctitle').textContent = t.length > 48 ? t.slice(0, 46) + '...' : t; }
+  $('cmode').textContent = mode ? ({education_learning:'Student mode',news_current_events:'News mode',daily_practical_life:'Everyday mode',academic_research:'Research mode'})[mode] : 'Auto mode';
+  const d = document.createElement('div'); d.className = 'msg u'; d.innerHTML = '<div class="b">' + esc(t) + '</div>'; $('msgs').appendChild(d); down();
+}
+function down() { $('scroll').scrollTop = $('scroll').scrollHeight; }
+function addAnswer(text, tel) {
+  const idx = turns.push(tel || null) - 1;
+  const applied = (tel && tel.applied_memories) || [], supp = (tel && tel.suppressed_memories) || [];
+  let chips = '';
+  applied.forEach((m, i) => chips += '<button class="chip a click" onclick="openWhy(' + idx + ',\'a\',' + i + ')">Applied: ' + esc(short(m.preference_description || m.preference_token)) + '</button>');
+  supp.forEach((m, i) => chips += '<button class="chip s click" onclick="openWhy(' + idx + ',\'s\',' + i + ')">Suppressed: ' + esc(short(m.preference_description || m.preference_token)) + '</button>');
+  const d = document.createElement('div'); d.className = 'msg a';
+  d.innerHTML = '<div class="glass b">' + (chips ? '<div class="chips">' + chips + '</div>' : '') + md(text) + '</div>' +
+    (tel ? '<div class="meta">' + (tel.latency_ms != null ? '<span>' + esc(tel.latency_ms) + ' ms</span>' : '') + '<button onclick="openInspector(' + idx + ')">Why this answer</button></div>' : '');
+  $('msgs').appendChild(d); const bb = d.querySelector('.b'); if (bb && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const ps = bb.querySelectorAll('p,li,pre,h1,h2,h3'); let n = 0; ps.forEach(q => { if (!q.querySelector('p,li,pre')) { splitWords(q, 'tw'); q.querySelectorAll('.tw').forEach(w => w.style.setProperty('--i', n++ > 90 ? 90 : n)); } }); } down();
+}
+function short(s) { s = String(s || 'memory'); return s.length > 46 ? s.slice(0, 44) + '...' : s; }
+function typing(on) {
+  const o = $('typing'); if (o) o.remove();
+  if (on) { const d = document.createElement('div'); d.id = 'typing'; d.className = 'msg a'; d.innerHTML = '<div class="glass b"><span class="dots"><span></span><span></span><span></span></span></div>'; $('msgs').appendChild(d); down(); }
+}
+async function send(text) {
+  text = (text || '').trim(); if (!text || busy) return;
+  busy = true; $('sendb').disabled = true; addUser(text); $('inp').value = ''; typing(true);
+  try {
+    const body = { message: text, session_id: SESSION, user_id: USER_ID };
+    if (mode) body.preset_domain = mode;
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json(); typing(false);
+    last = data.telemetry || null; addAnswer(data.response, last);
+    if (data.my_voice) { prefs = data.my_voice; setCount(); }
+    loadMemory(true);
+  } catch (e) { typing(false); addAnswer('Something went wrong: ' + e.message, null); }
+  busy = false; $('sendb').disabled = false;
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); send($('inp').value); });
+document.querySelectorAll('.sugg button').forEach(b => b.onclick = () => { $('inp').value = b.dataset.p; $('inp').focus(); });
+function newChat() {
+  fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: SESSION, user_id: USER_ID, clear_memories: false }) }).catch(() => {});
+  SESSION = 'chat_' + Math.random().toString(36).slice(2, 9); turns.length = 0; last = null; closeWhy();
+  location.reload();
+}
 
-            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
-              <span>0.00 (Suppress)</span>
-              <span class="text-indigo-400">&tau;* = 0.900 (Gate Cutoff)</span>
-              <span>1.00 (Apply)</span>
-            </div>
-          </div>
+/* why panel */
+function openWhy(i, kind, j) {
+  $('scroll').classList.add('shift');
+  const t = turns[i]; if (!t) return;
+  const m = (kind === 'a' ? t.applied_memories : t.suppressed_memories)[j]; if (!m) return;
+  const q = (m.evidence_quotes && m.evidence_quotes[0]) || '';
+  $('why-body').innerHTML = '<h3>' + (kind === 'a' ? 'Why this was applied' : 'Why this was held back') + '</h3>' +
+    '<div class="it ' + kind + '"><div class="lb">Saved preference</div>' + esc(m.preference_description || m.preference_token) +
+    (q ? '<q>' + esc(q) + '</q>' : '') + '</div>' +
+    (m.scope_description ? '<div class="it"><div class="lb">Applies to</div>' + esc(m.scope_description) + '</div>' : '') +
+    (t.reason ? '<div class="it"><div class="lb">Reason</div>' + esc(t.reason) + '</div>' : '') +
+    '<button class="btn g" onclick="openInspector(' + i + ')">Open full inspector</button>';
+  $('why').classList.add('open');
+}
+function closeWhy() { $('why').classList.remove('open'); $('scroll').classList.remove('shift'); }
+function openInspector(i) { last = turns[i] || last; location.hash = '#/inspector'; if (location.hash === '#/inspector') renderInspector(); }
 
-          <!-- 3. Detected Domain & Persona -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Detected Domain</span>
-              <span id="telemetry-domain" class="text-xs font-bold font-mono text-orange-300">education_learning</span>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Active Persona</span>
-              <span id="telemetry-persona" class="text-xs font-bold font-mono text-indigo-300">Student</span>
-            </div>
-          </div>
-
-          <!-- 4. Gating Reason & Policy Breakdown -->
-          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Gating Rationale</span>
-              <span id="telemetry-tier" class="text-[10px] font-mono text-slate-500">Tier 2 Calibrated Model</span>
-            </div>
-            <div id="telemetry-reason" class="text-xs text-slate-300 leading-relaxed">
-              Awaiting query interaction.
-            </div>
-          </div>
-
-          <!-- 5. Multi-Memory Gating Trace -->
-          <div id="memory-trace-container" class="hidden p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Evaluated Candidate Memories</span>
-              <span id="memory-trace-count" class="text-[10px] font-mono text-orange-300">0 Memories</span>
-            </div>
-            <div id="memory-trace-list" class="space-y-2">
-              <!-- Dynamically populated with each candidate memory and its applied/suppressed badge -->
-            </div>
-          </div>
-
-          <!-- 5. Latency & Temperature -->
-          <div class="pt-2 border-t border-slate-800 grid grid-cols-3 gap-2 text-center font-mono">
-            <div class="p-2 rounded-lg bg-slate-950/40 border border-slate-800/60">
-              <span class="text-[10px] text-slate-500 block">Latency</span>
-              <span id="telemetry-latency" class="text-xs font-bold text-slate-300">-- ms</span>
-            </div>
-            <div class="p-2 rounded-lg bg-slate-950/40 border border-slate-800/60">
-              <span class="text-[10px] text-slate-500 block">Temperature</span>
-              <span class="text-xs font-bold text-slate-300">T* = 0.845</span>
-            </div>
-            <div class="p-2 rounded-lg bg-slate-950/40 border border-slate-800/60">
-              <span class="text-[10px] text-slate-500 block">NTR Safety</span>
-              <span class="text-xs font-bold text-emerald-400">9.2% FP</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- ============================================================= -->
-        <!-- TAB B: MY VOICE MEMORY -->
-        <!-- ============================================================= -->
-        <div id="tab-content-voice" class="p-5 space-y-4 flex-1 hidden">
-          <div class="border-b border-slate-800 pb-3 flex items-start justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-slate-200 flex items-center space-x-1.5">
-                <span>👤 My Voice &amp; Privacy Controls</span>
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Persistent across chats in isolated local file (<code class="text-orange-400 font-mono text-[10px]">data/user_memories/</code>). Git ignored.
-              </p>
-              <p class="text-[10px] font-mono text-slate-500 mt-0.5">
-                User ID: <span id="user-id-display" class="text-slate-300"></span>
-              </p>
-            </div>
-            <button onclick="clearAllVoiceMemories()" class="px-2.5 py-1 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800 text-[11px] font-medium transition flex items-center space-x-1 flex-shrink-0" title="Wipe all persistent memories for this user profile">
-              <span>🧹 Wipe All</span>
-            </button>
-          </div>
-
-          <!-- Preferences List Container -->
-          <div id="voice-preferences-list" class="space-y-3">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-      </div>
-
-    </aside>
-  </main>
-
-  <!-- JAVASCRIPT APPLICATION LOGIC -->
-  <script>
-    function getOrCreateUserId() {
-      let uid = localStorage.getItem('attune_user_id');
-      if (!uid) {
-        uid = 'usr_' + Math.random().toString(36).substring(2, 10);
-        localStorage.setItem('attune_user_id', uid);
-      }
-      return uid;
-    }
-    const USER_ID = getOrCreateUserId();
-    let SESSION_ID = 'chat_' + Math.random().toString(36).substring(2, 9);
-    let isProcessing = false;
-
-    // Tab Switching
-    function switchTab(tab) {
-      const inspectorContent = document.getElementById('tab-content-inspector');
-      const voiceContent = document.getElementById('tab-content-voice');
-      const inspectorBtn = document.getElementById('tab-btn-inspector');
-      const voiceBtn = document.getElementById('tab-btn-voice');
-
-      if (tab === 'inspector') {
-        inspectorContent.classList.remove('hidden');
-        voiceContent.classList.add('hidden');
-        inspectorBtn.className = 'flex-1 py-3 px-4 text-center transition flex items-center justify-center space-x-2 tab-active';
-        voiceBtn.className = 'flex-1 py-3 px-4 text-center text-slate-400 hover:text-slate-200 transition flex items-center justify-center space-x-2';
-      } else {
-        inspectorContent.classList.add('hidden');
-        voiceContent.classList.remove('hidden');
-        voiceBtn.className = 'flex-1 py-3 px-4 text-center transition flex items-center justify-center space-x-2 tab-active';
-        inspectorBtn.className = 'flex-1 py-3 px-4 text-center text-slate-400 hover:text-slate-200 transition flex items-center justify-center space-x-2';
-        fetchVoicePreferences();
-      }
-    }
-
-    // Set input query
-    function setQuery(text) {
-      document.getElementById('chat-input').value = text;
-      document.getElementById('chat-input').focus();
-    }
-
-    // Append Message to Thread
-    function appendMessage(role, content, telemetry = null) {
-      const container = document.getElementById('messages-container');
-      const div = document.createElement('div');
-      div.className = 'flex items-start space-x-3';
-
-      if (role === 'user') {
-        div.innerHTML = `
-          <div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex-shrink-0 flex items-center justify-center text-xs font-bold text-slate-300">
-            U
-          </div>
-          <div class="flex-1 bg-slate-800/90 border border-slate-700/70 rounded-2xl rounded-tl-sm p-4 text-sm text-slate-100 shadow-sm">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-semibold text-slate-300 text-xs">You</span>
-              <span class="text-[10px] font-mono text-slate-400">${new Date().toLocaleTimeString()}</span>
-            </div>
-            <p class="whitespace-pre-wrap">${escapeHtml(content)}</p>
-          </div>
-        `;
-      } else {
-        const hasValidPref = telemetry && telemetry.candidate_preference && String(telemetry.candidate_preference).trim().toUpperCase() !== 'NONE';
-        const isApplied = Boolean(telemetry && telemetry.applied && hasValidPref);
-        const styleTag = isApplied
-          ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-mono font-medium">Style Injected (${escapeHtml(telemetry.candidate_preference)})</span>`
-          : `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 text-[10px] font-mono font-medium">Neutral Baseline</span>`;
-
-        const parsedContent = marked.parse(content);
-        div.innerHTML = `
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-orange-500 to-amber-400 flex-shrink-0 flex items-center justify-center text-xs font-bold text-slate-950 shadow-md">
-            &alpha;
-          </div>
-          <div class="flex-1 bg-slate-900 border border-slate-700/80 rounded-2xl rounded-tl-sm p-4 text-sm text-slate-200 shadow-md">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-800">
-              <div class="flex items-center space-x-2">
-                <span class="font-semibold text-orange-400 text-xs">${telemetry ? telemetry.persona : 'ATTUNE'}</span>
-                ${styleTag}
-              </div>
-              <span class="text-[10px] font-mono text-slate-400">${telemetry ? telemetry.latency_ms + ' ms' : ''}</span>
-            </div>
-            <div class="prose prose-invert prose-sm max-w-none leading-relaxed">${parsedContent}</div>
-          </div>
-        `;
-      }
-
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    // Update Policy Inspector UI
-    function updatePolicyInspector(telemetry) {
-      if (!telemetry) return;
-
-      const prob = telemetry.probability !== undefined ? telemetry.probability : 0.0;
-      const override = telemetry.recent_override;
-      const reason = telemetry.reason || '';
-
-      // Update Persona & Domain Banner
-      document.getElementById('persona-icon').textContent = telemetry.domain_icon || '✨';
-      document.getElementById('persona-title').textContent = `${telemetry.persona} Mode`;
-      document.getElementById('domain-pill').textContent = telemetry.domain;
-
-      // Probability gauge
-      document.getElementById('prob-value').textContent = prob.toFixed(4);
-      const probPct = Math.min(Math.max(prob * 100, 0), 100);
-      const barFill = document.getElementById('prob-bar-fill');
-      barFill.style.width = `${probPct}%`;
-
-      // Status Badge
-      const container = document.getElementById('status-badge-container');
-      const title = document.getElementById('status-title');
-      const subtitle = document.getElementById('status-subtitle');
-      const icon = document.getElementById('status-icon');
-
-      const hasValidPref = telemetry && telemetry.candidate_preference && String(telemetry.candidate_preference).trim().toUpperCase() !== 'NONE';
-      const applied = Boolean(telemetry && telemetry.applied && hasValidPref);
-
-      if (override) {
-        container.className = 'p-3.5 rounded-xl border transition-all duration-300 bg-rose-950/40 border-rose-800 text-rose-200';
-        title.className = 'text-sm font-bold text-rose-300';
-        title.textContent = 'SUPPRESSED — USER OVERRIDE';
-        subtitle.textContent = reason;
-        barFill.className = 'h-full rounded-full transition-all duration-500 bg-rose-500';
-        icon.className = 'w-8 h-8 rounded-lg bg-rose-900/60 text-rose-300 flex items-center justify-center flex-shrink-0';
-        icon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>`;
-      } else if (applied) {
-        container.className = 'p-3.5 rounded-xl border transition-all duration-300 bg-emerald-950/40 border-emerald-800 text-emerald-200';
-        title.className = 'text-sm font-bold text-emerald-300';
-        title.textContent = 'APPLIED (GATE OPEN)';
-        subtitle.textContent = reason;
-        barFill.className = 'h-full rounded-full transition-all duration-500 bg-emerald-400';
-        icon.className = 'w-8 h-8 rounded-lg bg-emerald-900/60 text-emerald-300 flex items-center justify-center flex-shrink-0';
-        icon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`;
-      } else if (!hasValidPref) {
-        container.className = 'p-3.5 rounded-xl border transition-all duration-300 bg-slate-900/60 border-slate-700 text-slate-300';
-        title.className = 'text-sm font-bold text-slate-300';
-        title.textContent = 'NEUTRAL BASELINE';
-        subtitle.textContent = reason || 'No Active Preference in Memory';
-        barFill.className = 'h-full rounded-full transition-all duration-500 bg-slate-600';
-        icon.className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0';
-        icon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-      } else {
-        container.className = 'p-3.5 rounded-xl border transition-all duration-300 bg-amber-950/40 border-amber-800 text-amber-200';
-        title.className = 'text-sm font-bold text-amber-300';
-        title.textContent = 'SUPPRESSED — OUT OF SCOPE';
-        subtitle.textContent = reason;
-        barFill.className = 'h-full rounded-full transition-all duration-500 bg-amber-400';
-        icon.className = 'w-8 h-8 rounded-lg bg-amber-900/60 text-amber-300 flex items-center justify-center flex-shrink-0';
-        icon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
-      }
-
-      // Memory Learning Callout
-      const callout = document.getElementById('learned-memory-callout');
-      if (callout) {
-        if (telemetry.newly_learned_memory) {
-          const mem = telemetry.newly_learned_memory;
-          document.getElementById('learned-memory-text').textContent = mem.preference_description || mem.preference_token || 'New preference learned.';
-          const ev = (mem.evidence_quotes && mem.evidence_quotes.length > 0) ? mem.evidence_quotes[0] : 'Direct instruction in user prompt';
-          document.getElementById('learned-memory-evidence').textContent = `Verbatim Evidence: "${ev}"`;
-          callout.classList.remove('hidden');
-        } else {
-          callout.classList.add('hidden');
-        }
-      }
-
-      // Candidate memory evaluation trace list
-      const traceContainer = document.getElementById('memory-trace-container');
-      const traceList = document.getElementById('memory-trace-list');
-      if (traceContainer && traceList) {
-        const retrieved = telemetry.retrieved_memories || [];
-        const appliedList = telemetry.applied_memories || [];
-
-        if (retrieved.length > 0) {
-          traceContainer.classList.remove('hidden');
-          document.getElementById('memory-trace-count').textContent = `${retrieved.length} Evaluated`;
-          traceList.innerHTML = retrieved.map(m => {
-            const isApplied = appliedList.some(a => (a.id && a.id === m.id) || (a.preference_description === m.preference_description));
-            const badgeClass = isApplied ? 'bg-emerald-950/70 border-emerald-700 text-emerald-300' : 'bg-amber-950/70 border-amber-800 text-amber-300';
-            const badgeText = isApplied ? '✓ APPLIED (GATE OPEN)' : '✗ SUPPRESSED';
-            const dotClass = isApplied ? 'bg-emerald-400' : 'bg-amber-400';
-            const quotes = (m.evidence_quotes && m.evidence_quotes.length > 0) ? `"${m.evidence_quotes[0]}"` : '';
-            return `
-              <div class="p-2.5 rounded-lg border text-xs ${badgeClass} space-y-1">
-                <div class="flex items-center justify-between font-mono text-[10px]">
-                  <span class="flex items-center space-x-1 font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
-                    <span>${badgeText}</span>
-                  </span>
-                  <span class="opacity-75">${m.scope_description || 'Scope'}</span>
-                </div>
-                <p class="font-sans font-medium text-slate-100">${escapeHtml(m.preference_description || m.preference_token || '')}</p>
-                ${quotes ? `<p class="text-[10px] italic opacity-80 font-mono">Evidence: ${escapeHtml(quotes)}</p>` : ''}
-              </div>
-            `;
-          }).join('');
-        } else if (hasValidPref) {
-          traceContainer.classList.remove('hidden');
-          document.getElementById('memory-trace-count').textContent = '1 Evaluated';
-          const badgeClass = applied ? 'bg-emerald-950/70 border-emerald-700 text-emerald-300' : 'bg-amber-950/70 border-amber-800 text-amber-300';
-          const badgeText = applied ? '✓ APPLIED (GATE OPEN)' : '✗ SUPPRESSED';
-          traceList.innerHTML = `
-            <div class="p-2.5 rounded-lg border text-xs ${badgeClass} space-y-1">
-              <div class="flex items-center justify-between font-mono text-[10px]">
-                <span class="font-bold">${badgeText}</span>
-              </div>
-              <p class="font-sans font-medium text-slate-100">${escapeHtml(telemetry.preference_description || telemetry.candidate_preference)}</p>
-            </div>
-          `;
-        } else {
-          traceContainer.classList.add('hidden');
-        }
-      }
-
-      document.getElementById('telemetry-domain').textContent = telemetry.domain;
-      document.getElementById('telemetry-persona').textContent = telemetry.persona;
-      document.getElementById('telemetry-tier').textContent = telemetry.tier;
-      document.getElementById('telemetry-reason').textContent = reason;
-      document.getElementById('telemetry-latency').textContent = `${telemetry.latency_ms} ms`;
-    }
-
-    // Fetch and render My Voice memory list
-    async function fetchVoicePreferences() {
-      try {
-        const res = await fetch(`/api/memory?user_id=${encodeURIComponent(USER_ID)}&session_id=${encodeURIComponent(SESSION_ID)}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        renderVoiceList(data.preferences);
-      } catch (e) {
-        console.error('Error fetching voice memory:', e);
-      }
-    }
-
-    function renderVoiceList(prefs) {
-      const container = document.getElementById('voice-preferences-list');
-      document.getElementById('voice-count-badge').textContent = prefs.length;
-
-      if (!prefs || prefs.length === 0) {
-        container.innerHTML = `
-          <div class="p-4 rounded-xl bg-slate-950/40 border border-slate-800 text-center text-xs text-slate-400">
-            No active learned preferences in memory. The AI will respond in neutral baseline.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = prefs.map(p => `
-        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-orange-300 flex items-center space-x-1.5">
-              <span>${p.domain_icon || '💡'}</span>
-              <span>${p.domain_title || 'Universal'} &bull; ${p.dimension || 'Preference'}</span>
-            </span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">${p.preference_token || 'CUSTOM'}</span>
-          </div>
-          <p class="text-xs text-slate-200 font-sans">${escapeHtml(p.human_readable || p.preference_description || '')}</p>
-          ${p.scope_description ? `<p class="text-[10px] font-mono text-orange-400/80">Scope: ${escapeHtml(p.scope_description)}</p>` : ''}
-          <div class="flex items-center justify-end space-x-2 pt-1 border-t border-slate-800/60">
-            <button onclick="editVoicePreference('${p.id}', '${escapeHtml(p.human_readable || p.preference_description || '')}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition">
-              ✏️ Edit
-            </button>
-            <button onclick="deleteVoicePreference('${p.id}')" class="px-2.5 py-1 rounded bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 text-[11px] transition">
-              🗑️ Delete / Forget
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Delete a preference from My Voice
-    async function deleteVoicePreference(prefId) {
-      try {
-        const res = await fetch('/api/memory/delete', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ session_id: SESSION_ID, user_id: USER_ID, pref_id: prefId })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          renderVoiceList(data.preferences);
-        }
-      } catch (e) {
-        console.error('Delete error:', e);
-      }
-    }
-
-    // Edit a preference
-    async function editVoicePreference(prefId, currentText) {
-      const newText = prompt('Edit your preference description:', currentText);
-      if (!newText || newText.trim() === currentText) return;
-
-      try {
-        const res = await fetch('/api/memory/update', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ session_id: SESSION_ID, user_id: USER_ID, pref_id: prefId, new_text: newText.trim() })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          renderVoiceList(data.preferences);
-        }
-      } catch (e) {
-        console.error('Update error:', e);
-      }
-    }
-
-    // Wipe all memories for user
-    async function clearAllVoiceMemories() {
-      if (!confirm('Are you sure you want to permanently wipe all persistent memories for this user profile?')) {
-        return;
-      }
-      await resetSession(true);
-    }
-
-    // Send a turn
-    async function sendTurn(message, options = {}) {
-      if (isProcessing || !message.trim()) return;
-      isProcessing = true;
-
-      const sendBtn = document.getElementById('send-btn');
-      sendBtn.disabled = true;
-      sendBtn.classList.add('opacity-50');
-
-      appendMessage('user', message);
-      document.getElementById('chat-input').value = '';
-
-      try {
-        const payload = {
-          message: message,
-          session_id: SESSION_ID,
-          user_id: USER_ID,
-          ...options
-        };
-
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const data = await res.json();
-        appendMessage('assistant', data.response, data.telemetry);
-        updatePolicyInspector(data.telemetry);
-        if (data.my_voice) renderVoiceList(data.my_voice);
-        fetchVoicePreferences();
-
-      } catch (err) {
-        appendMessage('assistant', `**Error**: ${err.message}`);
-      } finally {
-        isProcessing = false;
-        sendBtn.disabled = false;
-        sendBtn.classList.remove('opacity-50');
-      }
-    }
-
-    function handleSend(e) {
-      e.preventDefault();
-      const input = document.getElementById('chat-input');
-      sendTurn(input.value);
-    }
-
-    // Universal Scenario Presets
-    async function runUniversalPreset(presetKey) {
-      if (isProcessing) return;
-
-      if (presetKey === '1A') {
-        // Preset 1A: Student -> Photosynthesis using cooking analogies
-        await sendTurn('Explain photosynthesis using cooking analogies for 5th grade science.', {
-          preset_domain: 'education_learning',
-          preset_pref: 'TONE:SIMPLE_ANALOGIES',
-          preset_dimension: 'Tone',
-          preset_human_readable: 'You like science concepts explained using everyday cooking metaphors.',
-          force_override: null
-        });
-      } else if (presetKey === '1B') {
-        // Preset 1B: Student -> Chemical formula for glucose (Suppressed for pure fact)
-        await sendTurn('What is the exact chemical formula for glucose?', {
-          preset_domain: 'education_learning',
-          force_override: null
-        });
-      } else if (presetKey === '2A') {
-        // Preset 2A: News Reader -> EV subsidies in 3 neutral bullet points with both sides
-        await sendTurn('Summarize electric vehicle subsidies in 3 neutral bullet points with both sides.', {
-          preset_domain: 'news_current_events',
-          preset_pref: 'PERSPECTIVE:BALANCED_NEUTRAL',
-          preset_dimension: 'Perspective',
-          preset_human_readable: 'You prefer policy news summarized in balanced neutral bullet points covering both perspectives.',
-          force_override: null
-        });
-      } else if (presetKey === '2B') {
-        // Preset 2B: News Reader -> Movie suggestion (Suppressed for casual chat)
-        await sendTurn('Suggest a fun comedy movie to watch this weekend.', {
-          preset_domain: 'news_current_events',
-          force_override: null
-        });
-      } else if (presetKey === '3A') {
-        // Preset 3A: Everyday Life -> Medical blood test jargon for grandma
-        await sendTurn('Translate this medical blood test jargon into simple words my grandmother can understand.', {
-          preset_domain: 'daily_practical_life',
-          preset_pref: 'TONE:WARM_PLAIN_LANGUAGE',
-          preset_dimension: 'Tone',
-          preset_human_readable: 'You prefer medical and legal terms translated into comforting, simple words your grandmother can understand.',
-          force_override: null
-        });
-      } else if (presetKey === '3B') {
-        // Preset 3B: Everyday Life -> Emergency doctor contact (Direct numbers, zero embellishment)
-        await sendTurn('Emergency doctor contact numbers?', {
-          preset_domain: 'daily_practical_life',
-          force_override: null
-        });
-      } else if (presetKey === '4') {
-        // Preset 4: Researcher -> Critique transformer self-attention
-        await sendTurn('Critique the methodology of transformer self-attention.', {
-          preset_domain: 'academic_research',
-          preset_pref: 'DEPTH:EXHAUSTIVE_ACADEMIC',
-          preset_dimension: 'Depth',
-          preset_human_readable: 'You require academic critique with deep methodology, formal notation, and computational trade-off analysis.',
-          force_override: null
-        });
-      }
-    }
-
-    // Reset Conversation & Memory
-    async function resetSession(clearMemories = false) {
-      try {
-        const res = await fetch('/api/reset', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ session_id: SESSION_ID, user_id: USER_ID, clear_memories: clearMemories })
-        });
-        const data = await res.json();
-
-        // Spin up a brand new fresh chat session
-        SESSION_ID = 'chat_' + Math.random().toString(36).substring(2, 9);
-
-        const container = document.getElementById('messages-container');
-        const resetMsg = clearMemories
-          ? 'All persistent learned preferences wiped and conversation cleared.'
-          : 'New conversation started. Previous dialogue turns excluded from context (clean isolation). Active preferences in "My Voice" remain persistent across chats.';
-
-        container.innerHTML = `
-          <div class="flex items-start space-x-3">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-orange-500 to-amber-400 flex-shrink-0 flex items-center justify-center text-xs font-bold text-slate-950">
-              &alpha;
-            </div>
-            <div class="flex-1 bg-slate-800/80 border border-slate-700/60 rounded-2xl rounded-tl-sm p-4 text-sm text-slate-200 leading-relaxed shadow-sm">
-              <span class="font-semibold text-orange-400 text-xs block mb-1">New Clean Session (${SESSION_ID})</span>
-              ${resetMsg}
-            </div>
-          </div>
-        `;
-
-        // Reset Inspector
-        document.getElementById('status-badge-container').className = 'p-3.5 rounded-xl border transition-all duration-300 bg-slate-950/60 border-slate-800 flex items-center space-x-3';
-        document.getElementById('status-title').textContent = 'STANDBY';
-        document.getElementById('status-title').className = 'text-sm font-bold text-slate-300';
-        document.getElementById('status-subtitle').textContent = 'Send a query to observe real-time preference gating.';
-        document.getElementById('prob-value').textContent = '--';
-        document.getElementById('prob-bar-fill').style.width = '0%';
-        const callout = document.getElementById('learned-memory-callout');
-        if (callout) callout.classList.add('hidden');
-        const traceContainer = document.getElementById('memory-trace-container');
-        if (traceContainer) traceContainer.classList.add('hidden');
-
-        renderVoiceList(data.preferences);
-      } catch (err) {
-        console.error('Reset error:', err);
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const uidDisplay = document.getElementById('user-id-display');
-      if (uidDisplay) uidDisplay.textContent = USER_ID;
-      fetchVoicePreferences();
+/* inspector: only real telemetry fields */
+function renderInspector() {
+  const t = last, el = $('insp');
+  let h = '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span style="font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)">Memory transparency</span><h2>Why <span class="ser">this answer</span></h2><p class="lead">Understand how saved preferences were evaluated for this response.</p></div><span class="pill" style="color:#fff;border-color:var(--line2)">Decision inspector</span></div>';
+  if (!t) { el.innerHTML = h + '<div class="glass blank">Ask something in chat, then come back to see which memories were checked and why.</div>'; return; }
+  const ret = t.retrieved_memories || [], app = t.applied_memories || [], sup = t.suppressed_memories || [];
+  const checked = ret.length || (t.candidate_preference && String(t.candidate_preference).toUpperCase() !== 'NONE' ? 1 : 0);
+  const nApplied = app.length || (!ret.length && t.applied && checked ? 1 : 0);
+  const applied = nApplied > 0 && !t.recent_override;
+  const label = t.recent_override ? 'SUPPRESSED (YOUR OVERRIDE)' : applied ? 'APPLIED' : checked ? 'SUPPRESSED' : 'NO MEMORY NEEDED';
+  const segs = Math.max(checked, 1);
+  let bar = ''; for (let i = 0; i < segs; i++) bar += '<i class="' + (i < nApplied && applied ? 'on' : (checked ? 'off' : '')) + '"></i>';
+  h += '<div class="grid2"><div class="tl">' +
+    '<div class="glass step"><div class="n">1</div><div><h4>Detected domain</h4><p>' + esc(t.domain_title || t.domain || 'Unknown') + (t.persona ? ' &middot; ' + esc(t.persona) : '') + '</p></div></div>' +
+    '<div class="glass step"><div class="n">2</div><div><h4>Checked saved preferences</h4><p>' + (checked ? checked + ' checked' : 'None saved yet') + '</p></div></div>' +
+    '<div class="glass step dec"><div class="n">3</div><div><h4>Decision</h4><p>' + esc(t.reason || label) + '</p></div></div></div>' +
+    '<div class="glass gauge"><span class="pill">Decision</span><div class="big ' + (applied ? 'a' : '') + '">' + label + '</div>' +
+    '<div class="bar">' + bar + '</div><div class="cap"><span>' + nApplied + ' applied</span><span>' + Math.max(checked - nApplied, 0) + ' suppressed</span></div></div></div>';
+  h += '<div class="stats">' +
+    (t.latency_ms != null ? '<div class="glass stat"><span>Response time</span><b>' + esc(t.latency_ms) + ' ms</b></div>' : '') +
+    '<div class="glass stat"><span>Preferences checked</span><b>' + checked + '</b></div>' +
+    '<div class="glass stat"><span>Domain</span><b style="font-size:16px">' + esc(t.domain_title || t.domain || '-') + '</b></div></div>';
+  if (ret.length) {
+    h += '<h4 style="margin:28px 0 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500">Each memory</h4><div class="mgrid">';
+    ret.forEach(m => {
+      const on = app.some(a => (a.id && a.id === m.id) || a.preference_description === m.preference_description);
+      const q = (m.evidence_quotes && m.evidence_quotes[0]) || '';
+      h += '<div class="glass mc"><span class="chip ' + (on ? 'a' : 's') + '" style="width:fit-content">' + (on ? 'Applied' : 'Suppressed') + '</span><p class="t">' + esc(m.preference_description || m.preference_token) + '</p>' + (m.scope_description ? '<span class="pill" style="width:fit-content">' + esc(m.scope_description) + '</span>' : '') + (q ? '<div class="q">"' + esc(q) + '"</div>' : '') + '</div>';
     });
-  </script>
-</body>
+    h += '</div>';
+  }
+  el.innerHTML = h;
+}
+
+/* memory */
+function setCount() { $('mcount').textContent = prefs.length; $('mcount2').textContent = prefs.length; }
+async function loadMemory(quiet) {
+  try {
+    const r = await fetch('/api/memory?user_id=' + encodeURIComponent(USER_ID) + '&session_id=' + encodeURIComponent(SESSION));
+    if (!r.ok) return; prefs = (await r.json()).preferences || [];
+  } catch (e) { return; }
+  setCount(); renderMemory();
+}
+let openId = null;
+function renderMemory() {
+  const g = $('mgrid');
+  if (!prefs.length) { g.innerHTML = '<div class="glass blank" style="grid-column:1/-1">Nothing saved yet. Tell Attune how you like answers in chat, for example "explain things with cooking analogies".</div>'; return; }
+  g.innerHTML = prefs.map(p => {
+    const txt = p.human_readable || p.preference_description || '';
+    const ev = p.evidence || '';
+    return '<div class="glass mc"><p class="t">' + esc(txt) + '</p>' +
+      (p.domain_title ? '<span class="pill" style="width:fit-content">' + esc(p.domain_title) + '</span>' : '') +
+      (p.last_used ? '<div class="lu">Last used ' + esc(p.last_used) + '</div>' : '') +
+      (openId === p.id && ev ? '<div class="q" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px"><div class="lb" style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:4px">Original source</div>"' + esc(ev) + '"</div>' : '') +
+      '<div class="acts"><button data-e="' + esc(p.id) + '">Edit</button><button data-f="' + esc(p.id) + '">Forget</button>' + (ev ? '<button data-o="' + esc(p.id) + '">' + (openId === p.id ? 'Hide source' : 'Show source') + '</button>' : '') + '</div></div>';
+  }).join('');
+}
+$('mgrid').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) { openId = openId === b.dataset.o ? null : b.dataset.o; return renderMemory(); }
+  const post = (u, o) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ session_id: SESSION, user_id: USER_ID }, o)) });
+  if (b.dataset.f) { await post('/api/memory/delete', { pref_id: b.dataset.f }); loadMemory(); }
+  if (b.dataset.e) {
+    const p = prefs.find(x => x.id === b.dataset.e); const n = prompt('Edit this memory', p ? (p.human_readable || p.preference_description || '') : '');
+    if (n && n.trim()) { await post('/api/memory/update', { pref_id: b.dataset.e, new_text: n.trim() }); loadMemory(); }
+  }
+});
+async function forgetAll() {
+  if (!confirm('Forget everything Attune has saved about you?')) return;
+  await fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: SESSION, user_id: USER_ID, clear_memories: true }) });
+  loadMemory();
+}
+
+
+/* split text into animated words (keeps nested spans) */
+function splitWords(root, cls, step) {
+  let i = 0;
+  (function walk(n, inSer) {
+    [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+          const sp = document.createElement('span'); sp.className = cls; sp.textContent = t; sp.style.setProperty('--i', i++); f.appendChild(sp);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && !c.classList.contains(cls)) {
+        if (c.classList.contains('ser')) { c.classList.add('w'); c.style.setProperty('--i', i++); }
+        else walk(c);
+      }
+    });
+  })(root);
+}
+document.querySelectorAll('[data-split]').forEach(h => splitWords(h, 'w'));
+/* premium cursor: fine pointers only, touch keeps native behaviour */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const dot = $('cdot'), ring = $('cring'); let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  document.documentElement.classList.add('cur-on');
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    const t = e.target.closest ? e.target.closest('a,button,.chip,.click,[data-p],input') : null;
+    ring.classList.toggle('hov', !!t && t.tagName !== 'INPUT'); ring.classList.toggle('txt', !!t && t.tagName === 'INPUT'); });
+  addEventListener('mousedown', () => ring.classList.add('dn')); addEventListener('mouseup', () => ring.classList.remove('dn'));
+  document.addEventListener('mouseleave', () => { dot.style.opacity = 0; ring.style.opacity = 0; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity = ''; ring.style.opacity = ''; });
+  (function loop() { rx += (x - rx) * .16; ry += (y - ry) * .16; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(loop); })();
+}
+
+route(); loadMemory();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&display=swap" rel="stylesheet"><style>h1,h2,.hero h1,.empty h2,.pg h2,.why h3,.logo{font-family:"Bricolage Grotesque",Geist,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}.hero h1{font-size:clamp(38px,5.6vw,76px);line-height:1.02}.pg h2{font-size:34px}.logo{font-weight:700;letter-spacing:.16em}</style></body>
 </html>
